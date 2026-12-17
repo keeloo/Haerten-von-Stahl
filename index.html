@@ -893,5 +893,10 @@ requestAnimationFrame(loop);
 window.__dbg={S,Q,L1,L2,setTab};
 }
 </script>
+<script>
+// Einbettung (z. B. Jimdo): meldet der umgebenden Seite die Höhe, damit sich das iframe automatisch anpasst
+{let last=0;const send=()=>{const h=Math.ceil(document.body.getBoundingClientRect().bottom+scrollY);if(Math.abs(h-last)<2)return;last=h;try{parent.postMessage({type:'az3-height',height:h},'*')}catch(e){}};
+ if(window.parent!==window){addEventListener('load',send);new ResizeObserver(send).observe(document.body);setInterval(send,1500)}}
+</script>
 </body>
 </html>
